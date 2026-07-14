@@ -1,7 +1,6 @@
 import { RequestHandler, Response } from "express";
 import { LoginPayload, RegisterPayload } from "../types/auth.types";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 
 import { configDotenv } from "dotenv";
 import { User } from "../models/user.model";
