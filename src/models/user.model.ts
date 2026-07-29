@@ -24,6 +24,7 @@ export class User
 
 
 
+
 }
 
 User.init(

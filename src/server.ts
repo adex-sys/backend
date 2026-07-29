@@ -14,13 +14,22 @@ app.use(cors());
 app.use(express.json());
 
 
+import { connectDb } from './config/database';
+import { syncModels } from './config/syncModels';
+import CartRouter from './routes/cart.routes';
+import { AuthRouter } from './routes/auth.routes';
+
 app.use(limiter);
+
 
 app.get('/', (_req: Request, res: Response) => {
    res.json({ message: 'Express + TypeScript backend is running' });
 });
 
 const NODE_ENV = process.env.NODE_ENV
+
+connectDb()
+syncModels()
 
 // Health Check
 app.get("/health", (req, res) => {
@@ -30,6 +39,11 @@ app.get("/health", (req, res) => {
       environment: NODE_ENV
    });
 })
+
+
+//Routes
+app.use("/api/cart", CartRouter);
+app.use("/api/auth", AuthRouter)
 
 app.listen(port, () => {
    console.log(`Server running on http://localhost:${port}`);

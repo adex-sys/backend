@@ -1,4 +1,4 @@
-import { RequestHandler, Response } from "express";
+import { RequestHandler, } from "express";
 import { LoginPayload, RegisterPayload } from "../types/auth.types";
 import bcrypt from "bcrypt";
 
@@ -10,11 +10,14 @@ import { COOKIE_NAME, cookieOptions } from "../utils/cookieOptions";
 
 configDotenv();
 
-
-
-
 const loginUser: RequestHandler = async (req, res) => {
    const { email, password } = req.body as LoginPayload;
+
+   if (!email || !password) {
+      return res.json({
+         message: "Missing required fields"
+      })
+   }
 
 
    try {
@@ -46,10 +49,10 @@ const loginUser: RequestHandler = async (req, res) => {
 };
 
 const createAccount: RequestHandler = async (req, res) => {
-   const { firstname, lastname, email, password, username } =
+   const { email, password, username } =
       req.body as RegisterPayload;
 
-   if (!firstname || !lastname || !email || !password) {
+   if (!username || !email || !password) {
       return res.status(400).json({
          message: "All input field are required",
       });
@@ -90,6 +93,33 @@ const createAccount: RequestHandler = async (req, res) => {
 const logout: RequestHandler = async (req, res) => {
    res.clearCookie(COOKIE_NAME, cookieOptions);
    res.json({ message: "Logged out" });
+};
+
+export const getUser: RequestHandler = async (req, res, next) => {
+   const id = req.user?.id;
+
+   if (!id) {
+      return res.status(400).json({
+         message: "User Id is required",
+      });
+   }
+
+   try {
+      const user = await User.findByPk(id);
+      if (!user)
+         return res.status(404).json({
+            message: "User not found",
+         });
+
+      res.status(200).json({
+         user: {
+            username: user.getDataValue("username"),
+            email: user.getDataValue("email"),
+         },
+      });
+   } catch (err) {
+      return res.status(500).json({ message: "Something went wrong" });
+   }
 };
 
 export { loginUser, createAccount, logout };
