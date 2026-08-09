@@ -10,9 +10,8 @@ export const CartRouter = Router();
 
 CartRouter.use(authMiddleware)
 
-
-CartRouter.post("/cart/add", addToCart);
-CartRouter.delete("/cart/remove", removeFromCart);
-CartRouter.get("/cart/check", checkIfInCart);
+CartRouter.post("/add", addToCart);
+CartRouter.delete("/remove", removeFromCart);
+CartRouter.get("/check", checkIfInCart);
 
 export default CartRouter;
