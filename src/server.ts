@@ -3,16 +3,17 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import helmet from 'helmet';
 import { limiter } from './middleWare/rateLimiter';
-
+import { corsOptions } from './config/cors';   
+import ProductsRouter from './routes/products.routes';
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5000;
 
 app.use(helmet());
-app.use(cors());
+app.use(cors(corsOptions));  
 app.use(express.json());
-
+app.use("/api/products", ProductsRouter);
 
 import { connectDb } from './config/database';
 import { syncModels } from './config/syncModels';
