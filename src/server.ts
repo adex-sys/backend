@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import { limiter } from './middleWare/rateLimiter';
 import { corsOptions } from './config/cors';   
 import ProductsRouter from './routes/products.routes';
@@ -13,6 +14,7 @@ const port = process.env.PORT || 5000;
 app.use(helmet());
 app.use(cors(corsOptions));  
 app.use(express.json());
+app.use(cookieParser());
 app.use("/api/products", ProductsRouter);
 
 import { connectDb } from './config/database';
