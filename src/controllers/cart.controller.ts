@@ -107,3 +107,27 @@ export const checkIfInCart: RequestHandler = async (req, res) => {
       });
    }
 };
+
+export const getCart: RequestHandler = async (req, res) => {
+   const userId = req.user?.id;
+
+   if (!userId) {
+      return res.status(401).json({
+         message: "Unauthorized",
+      });
+   }
+
+   try {
+      const cartItems = await CartItem.findAll({
+         where: { userId },
+      });
+
+      return res.status(200).json(cartItems);
+   } catch (err) {
+      console.error(err);
+
+      return res.status(500).json({
+         message: "Failed to fetch cart",
+      });
+   }
+};
